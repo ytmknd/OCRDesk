@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>OCRDesk</AssemblyName>
+    <RootNamespace>OCRDesk</RootNamespace>
+    <ApplicationIcon>Engine\Resources\ScreenOCR.ico</ApplicationIcon>
+    <Version>1.1.0</Version>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- OCR エンジンは ScreenOCR から Engine\ にコピーして改変したもの（ScreenOCR は参照しない） -->
+    <EmbeddedResource Include="Engine\Resources\joyo-kanji.txt" LogicalName="OCRDesk.Engine.Resources.joyo-kanji.txt" />
+    <EmbeddedResource Include="Engine\Resources\english-words.txt" LogicalName="OCRDesk.Engine.Resources.english-words.txt" />
+    <EmbeddedResource Include="Engine\Scripts\ppocrv6_small.py" LogicalName="OCRDesk.Engine.Scripts.ppocrv6_small.py" />
+  </ItemGroup>
+</Project>
